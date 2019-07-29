@@ -1,4 +1,5 @@
 Welcome to the ****using USE - Tutorials**** wiki by The Attention, Circuits and Control Laboratory!
+The following tutorials are designed to allow the participant to learn how to utilize the USE interface for their own purposes.
 
 # Table of Contents
 ##  1   Tutorial Overview
@@ -63,6 +64,37 @@ Welcome to the ****using USE - Tutorials**** wiki by The Attention, Circuits and
 ### 11.3 Python AI Agent 
 ###### 11.3.1 USE AI Client
 ###### 11.3.2 Sample AI Agent
-
-
-
+# 1 Tutorial Overview
+## 1.1 Introduction
+Each of the tutorials presented here is intended to introduce important aspects of the Unified Suite for Experiments (USE). They are intended to be worked through in sequence, as each step builds on the previous one. By the end, you should be capable of developing a fully-fledged dynamic experiment of your own in USE.
+## 1.2 Before you start – Unity tutorials
+It is possible to complete these tutorials without having any knowledge of Unity3D. However if you have no knowledge of Unity you will benefit from working through some of the the excellent Unity-specific tutorials at https://unity3d.com/learn/tutorials beforehand. In particular, Roll-a-Ball is a very good introduction to the basic tools and concepts. The Interactive Tutorials, Space Shooter, and Raycast tutorials are also recommended, as they cover material that is pertinent to USE.
+## 1.3 Before you start – Object-oriented programming
+C# is a highly object-oriented language, and both Unity3D and USE use object-oriented programming (OOP) extensively. It is not required that you have a complete understanding of OOP principles to develop an experiment, but it is worthwhile reading some introductions to the basic concepts if you do not have an OOP background (cf. https://en.wikipedia.org/wiki/Object- oriented_programming, https://www.codeproject.com/Articles/22769/Introduction-to-Object- Oriented-Programming-Concep).
+These tutorials will repeatedly refer to “objects” in Unity3D scripts, which are not necessarily anything resembling objects in the virtual world of an experiment (though they may be), but rather are simply objects in an OOP sense. For example, a single epoch of a trial, such as the feedback period, will be an object of class State, and all objects of type State have all the properties of Unity’s Monobehavior class. That is to say a given trial state is an instantiation of the State class, which inherits from Unity’s Monobehavior class. If you do not understand the general meaning of the italicized phrase, it may be difficult to understand the rationale behind some of the code needed to run experiments in USE, and it may be worth reading up more on OOP .
+## 1.4 Before you start – Download Unity3D
+Unity is available for download at https://store.unity.com. Use the Personal plan, which is free, unless your lab makes over $100,000 (US) in sales a year (in which case, why on earth are you still coding experiments?). The standard install package (Unity Editor and Visual Studio) is sufficient for most purposes, along with whichever additional platform’s build support you require. There is no need to download the documentation, unless you plan to work without a connection to the internet, as Unity’s documentation is all available online and updated regularly.
+## 1.5 Before you start – Download USE and tutorial files
+To complete these tutorials, you will need the USE_Core package, and the USE_Tutorial package, both available at https://github.com/att-circ-contrl/use.
+# 2 Tutorial 1 – Introduction to Control Levels and States
+## 2.1 Description
+In this tutorial we will create a very simple experimental task. There is no interaction with other experimental hardware, no writing of data files, and not even blocks of trials – this is as simple as a task can get.
+Each trial will consist of four epochs, which will be defined by States in the Control Level. These include:
+• Stimulus presentation – a stimulus appears, followed by a brief waiting period.
+• Response – a response cue appears, and the participant must use the mouse to click on the
+stimulus before a timer runs out.
+• Feedback – the response cue disappears, and visual feedback is given, indicating that the
+participant clicked on the stimulus, clicked on something else, or ran out of time.
+• Inter-trial interval – the stimulus and feedback disappear, and a brief waiting period
+ensues before the next trial.
+Coding this task introduces several important elements of USE, including:
+• creating a Control Level
+• adding States to a Control Level
+• adding Initialization, Update, and Termination
+methods to States
+• using Timers as Termination method shortcuts
+• adding multiple Termination methods to a single
+state
+• using the InputBroker to collect mouse clicks and
+mouse position
+As this is the first tutorial, it goes into much more detail about basic tasks in Unity, and gives much more precise instructions, than the later tutorials.
