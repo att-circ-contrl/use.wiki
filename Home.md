@@ -44,7 +44,7 @@ The following tutorials are designed to allow the participant to learn how to ut
 ###### 5.2.4 Initializing DataControllers
 ###### 5.2.5 Adding AppendData and WriteData methods
 ###### 5.2.6 Timing data note
-## 6  Tutorial 5 - Configuring experimental sessions with initialization screens and text files
+## [6 Tutorial 5 – Configuring experimental sessions with initialization screens and text files](https://github.com/att-circ-contrl/use/wiki/6-Tutorial-5-%E2%80%93-Configuring-experimental-sessions-with-initialization-screens-and-text-files)
 ### 6.1 Description
 ### 6.2 Experiment Creation
 ###### 6.2.1 Preparing the initialization screen
