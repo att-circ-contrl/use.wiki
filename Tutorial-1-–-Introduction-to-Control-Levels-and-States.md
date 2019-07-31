@@ -21,13 +21,13 @@ Each trial will consist of four epochs, which will be defined by States in the C
 * mouse position
 As this is the first tutorial, it goes into much more detail about basic tasks in Unity, and gives much more precise instructions, than the later tutorials.
 ## 2.2 Experiment Creation
-###### 2.2.1 Overview
+### 2.2.1 Overview
 This tutorial involves importing the USE_Core scripts to a Unity project, creating a new scene for an experiment, and writing a single script that defines a Control Level with four States, one for each of the trial epochs. It also involves creating several objects in Unity’s scene hierarchy: empty objects used like folders to keep the hierarchy organized, a simple sphere stimulus, and a 2D canvas containing text and image objects which are used as a response cue and feedback signal, respectively. The States are coded to control the visibility and content of these objects, as well as controlling timing and parsing participant input.
-###### 2.2.2 Creating the tutorial project, importing USE scripts, changing settings
+### 2.2.2 Creating the tutorial project, importing USE scripts, changing settings
 Begin by opening Unity and creating a new Project. Name it USE_Tutorials. Place it wherever you find convenient, and keep the Template as 3D. Open it. In the Project Tab, right click on the Assets folder to create a new sub-folder called _Scripts (the “_” ensures that it will be at the top of the list of contents of Assets, which is useful).
 Now add the USE_Core package you downloaded to the _Scripts folder. This can be done either by right-clicking on _Scripts and selecting Import Package / Custom Package and navigating to the appropriate folder on your hard drive, or dragging and dropping the package from the file system, or just double-clicking on the file. You will be presented with a dialogue screen showing the package contents. Make sure they are all selected, and click Import.
 By default, Unity uses older codebases that do not support the full functionality of USE. To change this, go to the Edit Menu, then select Project Settings / Player. In the Inspector, scroll down to the Configuration heading. Change the Api Compatability Level to .NET 2.0 and the Scripting Runtime Version to .NET 4.x. This will require restarting the editor.
-###### 2.2.3 Creating a scene and Control Level Script
+### 2.2.3 Creating a scene and Control Level Script
 Next, right-click on the Scenes folder and select Create/Scene. Rename the new scene Tutorial.
 We will give this scene a solid background. Click on the Main Camera object in the scene Hierarchy.
 
@@ -50,7 +50,7 @@ Then right-click on the _Scripts folder and create a new sub-folder. Rename it T
 
 
 Create a new C# script inside the new sub-folder and name it ControlLevel_Trial.
-###### 2.2.4 Setting up the Control Level 
+### 2.2.4 Setting up the Control Level 
 Open the new script. It should look like this:
 
 [Insert Pic]
@@ -179,7 +179,7 @@ Finally, the AddTimer method is a special way of adding a termination specificat
 
 AddTimer triggers State termination as soon as the duration from the onset time of the first frame in the State to the onset time of the current frame is more than some number of seconds, in this case, 1. Note that decimal values are permitted, but because onset times are only updated once per frame, there is no effective specification of times possible at a granularity of less than one frame duration (16.7 ms on a standard consumer-grade monitor). After termination, AddTimer passes control to the State specified in its second argument, in this case collectResponse State. We will see the generic way of adding termination specifications when we review this state in the following section.
 
-###### 2.2.7 The collectResponse State
+### 2.2.7 The collectResponse State
 Add the following after the stimOn code:
 [Insert Pic]
 
@@ -216,14 +216,14 @@ are functionally identical to:
 [Insert Pic]
 
 In closing this section, we note that a full specification of a State termination involves 4 things: a termination criterion, a termination method, a successor state, and the specification of the initialization method of the successor state. Just as States can have multiple ways of handling termination, they can also have multiple initialization methods. And just as the first-specified termination method is considered the default if no other method is explicitly defined as the default termination method, a State’s first-specified initialization method is considered the default if no other method is explicitly defined as the default initialization method. This is true for all States, in the current task. Further discussion of how to specify complete terminations and initializations will come in a later tutorial.
-###### 2.2.8 The feedback and iti states
+### 2.2.8 The feedback and iti states
 We finish our State definitions with code that should be fairly simple to read by now:
 
 [Insert Pic]
 
 The feedback State starts by making the feedback square visible, and changing its color depending on the response. Note that there are four possible responses: participants might have not clicked in the full five seconds of the collectResponse State (response = -1), or they might have clicked on the wrong object, right object, or no object (response = 0, 1, or 2, respectively). (As previously noted, there is no wrong object at present, but there will be in future tutorials.) After 1 second, the feedback State terminates, making the feedback square invisible on its final frame, and passes control to the iti state.                                                   [Insert Pic]
 The iti state simply makes the sphere invisible, and then waits two seconds before iterating the trial counter and passing control back to the stimOn State for the subsequent trial. We now have a complete definition of all States in the Control Level, and a nearly complete task! 
-###### 2.2.9 Specifying task termination and running the task
+### 2.2.9 Specifying task termination and running the task
 The final line of code we need to complete our task definition is:
 
 [Insert Pic]
@@ -235,7 +235,7 @@ Now, we return to the Unity Editor. We are almost ready to run the task, the onl
 
 This defines this Control Level as the primary Level in this task, which defines the control flow of the entire experiment. Each USE project must have one, and only one, main level, and they will not run at all if this is not the case.
 At this point, we can finally click the play button and test our new task!
-###### 2.2.10 Troubleshooting and expanding the task
+### 2.2.10 Troubleshooting and expanding the task
 There is a completed Tutorial 1 found in the Tutorials_Completed package. Import this the same way you imported the USE_Core package (either by right-clicking one the Assets folder in the project tab and selecting Import Package / Custom Package, or by dragging and dropping directly from the file system.)
 The folder you have just imported contains a Tutorial 1 folder, with a scene and a ControlLevel_Trial_Tutorial1_completed script that should be identical to the scene and script that you have created. If your project is not behaving as expected, try switching to this scene and seeing if you can find any differences between it and your scene, or between the completed script and yours.
 There is also a ControlLevel_Trial_Tutorial1_extended script and scene. A number of changes have been made, which we do not review in detail, as they involve no USE-specific details, but it is recommended that you both read the code—changes have been highlighted with comments— and try the altered task, because it will be used in the next tutorial.
