@@ -28,7 +28,7 @@ The following tutorials are designed to allow the participant to learn how to ut
 ###### 3.2.2 Copying the extended trial, adding new Control Level 
 ###### 3.2.3 Defining the trial block
 ###### 3.2.4 Adding between-block feedback
-## 4   Tutorial 3 - 3 Level Hierarchy
+## [4 Tutorial 3 - 3 Level Hierarchy](https://github.com/att-circ-contrl/use/wiki/4-Tutorial-3-%E2%80%93-3-Level-Hierarchy)
 ### 4.1 Description
 ### 4.2 Experiment Creation
 ###### 4.2.1 Overview
