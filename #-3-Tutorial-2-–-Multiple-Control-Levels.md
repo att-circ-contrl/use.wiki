@@ -3,16 +3,16 @@ In this tutorial, we will expand on the task generated in Tutorial 1 by placing 
 The important element of USE this tutorial introduces is the use of multiple hierarchical Control Levels. This is important enough that we introduce it without adding other new USE components, since using Control Levels in this way is the heart of USE’s power and flexibility.
 This tutorial, as with later ones, does not include screenshots or detailed descriptions of steps that repeat elements from Tutorial 1, unless they are introducing some new functionality.
 ## 3.2 Experiment Creation
-###### 3.2.1 Overview
+### 3.2.1 Overview
 We will copy the Tutorial 1 extended trial Control Level, and then create a new Control Level that handles block-specific information. At the end of each block of trials, participants will be given information concerning their performance. There are only two states to this Level: a Trial State, that will pass control to the Trial Control Level, and a Feedback State that will present the feedback screen.[Insert Pic]
-###### 3.2.2 Copying the extended trial adding new Control Level
+### 3.2.2 Copying the extended trial adding new Control Level
 Copy the contents of the ControlLevel_Trial_extended script (in the Tutorials_Complete folder) and replace the contents of your ControlLevel_Trial script. Make sure to change the name of the class to ControlLevel_Trial at the class definition line:
 
 [Insert Pic]
 
 Click on the ControlLevels object in the scene hierarchy again, and look at the Inspector. Note that the ControlLevel_Trial component is there, but four of its fields are empty. Populate them by dragging the appropriate objects from the scene hierarchy to these fields. Stim1 and Stim2 are the sphere and cube stimuli (the order is irrelevant), and the Go Cue and Fb are the same as in Tutorial 1.
 Now create a new script called ControlLevel_Block. As in Tutorial 1, change this script by including the USE_States and UnityEngine.UI namespaces, changing the class’ inheritance to the ControlLevel class instead of MonoBehavior, and delete the Start and Update methods. In the Unity Editor, drag the new Control Level script onto the ControlLevels object in the scene hierarchy. In the ControlLevels inspector, rename it BlockLevel, click Is Main Level, and un- click this for the TrialLevel component.
-###### 3.2.3 Defining the trial block
+### 3.2.3 Defining the trial block
 Open the new block level script. Declare public stim1 and stim2 GameObjects, numBlocks, numTrials and currentBlock ints, initialize the ControlLevel, create runTrials and blockFb States, and add them to the Control Level’s active States:
 
 [Insert Pic]
@@ -27,7 +27,7 @@ The runTrials State will initialize by setting the number of trials in a block, 
 
 [Insert Pic]
 
-###### 3.2.4 Adding between-block feedback
+### 3.2.4 Adding between-block feedback
 We want to display a message to our participants between blocks. Start by declaring new fbText and fbPanel GameObjects, just after the stimulus GameObject declarations:
 
 [Insert Pic]
