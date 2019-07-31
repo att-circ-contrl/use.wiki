@@ -54,7 +54,7 @@ The following tutorials are designed to allow the participant to learn how to ut
 ## [8 Tutorial 7 – Dual Display Setup and the Experimenter View](https://github.com/att-circ-contrl/use/wiki/8-Tutorial-7-%E2%80%93-Dual-Display-Setup-and-the-Experimenter-View)
 ## [9 Tutorial 8 – Connecting to an Eyetracker](https://github.com/att-circ-contrl/use/wiki/9-Tutorial-8-–-Connecting-to-an-Eyetracker)
 ## [10 Tutorial 9 - Connecting to the USE SyncBox](https://github.com/att-circ-contrl/use/wiki/10-Tutorial-9-%E2%80%93-Connecting-to-the-USE-SyncBox)
-## 11 Tutorial 10 - AI Interface
+## [11 Tutorial 10 – AI Interface](https://github.com/att-circ-contrl/use/wiki/11-Tutorial-10-%E2%80%93-AI-Interface)
 ### 11.1 Description
 ### 11.2 Experiment Creation
 ###### 11.2.1 Task Code  
@@ -63,4 +63,4 @@ The following tutorials are designed to allow the participant to learn how to ut
 ###### 11.2.4 AI Interface
 ### 11.3 Python AI Agent 
 ###### 11.3.1 USE AI Client
-###### 11.3.2 Sample AI Agent[9 Tutorial 8 – Connecting to an Eyetracker](https://github.com/att-circ-contrl/use/wiki/9-Tutorial-8-%E2%80%93-Connecting-to-an-Eyetracker)
+###### 11.3.2 Sample AI Agent
