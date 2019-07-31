@@ -1,20 +1,20 @@
-## 12.1 Description
+## 11.1 Description
 This tutorial shows how to create an AI interface and a sample AI agent for any task. We develop a new task as an example for which we create the AI interface. For this new task, on each trial two objects are shown. Each object is made up of three different feature-dimensions (color, shape, and location), each of which has one of two possible feature-values (color: red, green; shape: cube, sphere; location: left, right). The participant/Agent has to choose one object, which yields reward 1 or 0 to indicate that the choice is right or wrong. On each block, a random feature value is selected as the rewarded value, and on each trial of that block the object containing the target feature in the target dimension is rewarded 1 with higher probability, and the other object is rewarded 1 with lower probability. These probabilities can be set via a config file. Additionally, action within a trial must be taken within a certain time period, value of which can be set via the task config file.
-## 12.2 Experiment creation
-### 12.2.1 Task Code
+## 11.2 Experiment creation
+### 11.2.1 Task Code
 The code of this tutorial task is largely based on tutorial 5. According to the task design, on each block a feature-dimension pair is selected randomly as target. The ControlLevel_Trial_Tutorial10_complete provides a function SetTargetFeature() which the ControlLevel_Block_Tutorial10_complete calls at the beginning of each block to choose the target feature-dimension pair. SetTargetFeature() is defined as follows.
 
 [Insert pic]
 
 At the beginning of each trial, before the objects are shown, the trial level ControlLevel_Trial_Tutorial10_complete sets the feature values on each dimension of the two objects by calling AssignFeaturesToStimuli(). To help with keeping track of the feature values for each object a new class Stim is created. AssignFeaturesToStimuli() creates two instances of the Stim class and assigns the features such that exactly one of the objects contains the target feature in the target dimension, and rest of the dimensions are assigned their feature- values randomly. The task uses two GameObjects as stimuli, the ‘Cube’ and ‘Sphere’. After populating the feature-values of the Stim objects, the physical properties of the ‘Cube’ and ‘Sphere’ are set to reflect the assigned feature values.
 For the AI agent, the variables named skipText in both ControlLevel_Block_Tutorial10_complete and ControlLevel_Main_Tutorial10_complete must be set to True in Inspector. These variables can be set to False to play the human version of the task, which shows the instructional texts of the task.
-### 12.2.2 AI Player
+### 11.2.2 AI Player
 The AIPlayer is a reusable generic module that is to be used to create support for AI agents. This module can be found in _Scripts/USE_Modules/AIPlayer. It provides a scene AIPlayer which contains the necessary scripts to serve any AI Agent communicating via TCP protocol. For a new task, only one setting needs to be changed in the Inspector: the variable TaskSceneName, which should be set to the scene name of the target task. For this tutorial it is set to Tutorial10_complete. Two other useful settings are: PORT – the TCP port number for the TCP server; debug – which plays through the task as a random AI agent taking random action on each step. The scripts for the AI player in Inspector view are shown below.
 
 [Insert pic]
 
 To build a version of a task for AI agents, AIPlayer scene has to be the starting scene. In the following subsections we present the step by step process of how to use the AI Player to interact with an AI agent.
-### 12.2.3 AI Interface - Functions
+### 11.2.3 AI Interface - Functions
 As the AI player communicates via TCP protocol, it is possible to implement an AI agent in any language. But we provide an implementation of python-based TCP client that provides easy to use functionalities to interact with any task implemented in USE suite. A python agent is also provided as an example. We discuss that in a later section.
 An AI agent uses the same set of functions to interact with any task. The signature of the functions at a conceptual level are shown below.
 
@@ -26,7 +26,7 @@ objects are displayed and the task waits for the User/Agent to act. The step() f
 The first parameter useScreenshot of the reset() function is used to indicate what format for the Observation to be used. For the screenshot format, the screenshot of each step (e.g. trial for this tutorial task) is saved at the file path specified as second parameter of this function.
 Finally, the act() function is used to take an action. It returns the following information: reward for the action taken, three boolean values indicating whether the trial, block, and experiment ended. The action to be taken is specified through the argument of this function as a number. Remember that, this number is an abstraction for some action. For this tutorial task, the actions are Mouse Clicks on either of the objects. How does this number indicating a particular action be transformed into mouse click on an object? That is precisely the role of a special class that need be implemented for each task. This class has to implement an abstract class AIInterface. Infact, any class derived from AIInterface class has to implement all the above functions, interpreting the parameters, and returning required information. We describe how we create an AI Interface for this tutorial in the next section.
 One more functional construct is used for interaction between the agent and the task, that is the OnAbortTrial() callback. It is called by the task if the current trial is aborted. For this tutorial, this may be called when the trial is timed out.
-### 12.2.4 AI Interface
+### 11.2.4 AI Interface
 The AIInterface for this tutorial is called AIInterfaceTutorial10. The class AIInterface is part of the namespace AIPlayer. AIInterfaceTutorial10 implements the AIInterface class in the following way.
 
 [Insert pic]
@@ -56,15 +56,15 @@ The step() function receives Observation data structure as its parameter. It has
 For this tutorial, before the observation data structure can be set, it has to make sure that the trial is started, and the go period is started. The Stim instances in the ControlLevel_Trial_Tutorial10_complete component contains the feature-values, as well as references to the GameObjects. It creates a sorted list of the stim objects based on their screen location such that an object with lower value in screen-x position will be placed on the left side of an object with higher value in screen-x position. Then it populates the observation vector based on their sorted location.
 The act() function acts the action specified through the parameter. This function transforms the action number to find the corresponding GameObject, and then uses the InputBroker to simulate a click on the screen position of that GameObject. After simulating the click, it waits till the reward is declared by the task. Then, it populates the StepResult data structure passed as a parameter-value.
 Finally, as discussed before the completed AIInterfaceTutorial10 component class is added to the task scene. The variables in the inspector has to be set as shown in previous figure of the Inspector.
-## 12.3 Python AI Agent
-### 12.3.1 USE AI Client
+## 11.3 Python AI Agent
+### 11.3.1 USE AI Client
 The USE suite provides a python library with a simple API for AI agents to interact with tasks developed with USE. The library implements a TCP client that handles all communications with the target task. The library consists of a single class with the following functions that can be called by AI agents.
 
 [Insert pic]
 
 The reset() function takes a callback handler function that will be called if a trial is aborted. It also takes arguments to specify the observation format, and a destination file path for the screenshot images to be written to. It does not return any value.
 The get_action_size() returns a number indicating the number of valid actions. step() function takes no argument and returns an object data structure containing the current state of the task. act() takes in a numeric value and returns an object data structure containing the reward of the action taken as well as Booleans indicating whether the current trial, current block, and experiment ended. The ack_abort_trial() function can be used to signal acknowledgement to the server that the signal of trial being aborted is received. Finally the close() function closes the TCP connection. In the next subsection, we describe a sample Agent which describes how to use all these functions.
-###### 12.3.2 Sample AI Agent
+### 11.3.2 Sample AI Agent
 We develop a very simple agent class that takes random action on each trial. It demonstrates how to use the USE_Client library. To use the agent, the task is to be started separately. We discuss this later, but first we discuss how an agent can be created.
 First, we create a new file sample_agent.py. We import the necessary library classes, especially use_client from the USE_CLIENT python source file. Then we declare a class Agent and in its constructor we instantiate an object of the USE_Client class. Then, the reset() function of the use_client is called, which starts the task. The reset function requires a callback handler function that is called when the task signals that the current trial is aborted. We also specify that we want to use screenshot format for the observation data structure. Additionally, we query the number of actions using get_action_size() function and store its value into a variable action_size.
 
