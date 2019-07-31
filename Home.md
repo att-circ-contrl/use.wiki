@@ -21,7 +21,7 @@ The following tutorials are designed to allow the participant to learn how to ut
 ###### 2.2.8 The feedback and iti states
 ###### 2.2.9 Specifying task termination and running the task
 ###### 2.2.10 Troubleshooting and expanding the task
-## 3   Tutorial 2 - Multiple Control Levels
+## [3 Tutorial 2 – Multiple Control Levels](https://github.com/att-circ-contrl/use/wiki/3-Tutorial-2-%E2%80%93-Multiple-Control-Levels)
 ### 3.1 Description
 ### 3.2 Experiment creation
 ###### 3.2.1 Overview
