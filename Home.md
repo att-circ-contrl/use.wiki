@@ -53,7 +53,7 @@ The following tutorials are designed to allow the participant to learn how to ut
 ## [7 Tutorial 6 – Moving Stimuli and a Frame Data File](https://github.com/att-circ-contrl/use/wiki/7-Tutorial-6-%E2%80%93-Moving-Stimuli-and-a-Frame-Data-File)
 ## [8 Tutorial 7 – Dual Display Setup and the Experimenter View](https://github.com/att-circ-contrl/use/wiki/8-Tutorial-7-%E2%80%93-Dual-Display-Setup-and-the-Experimenter-View)
 ## [9 Tutorial 8 – Connecting to an Eyetracker](https://github.com/att-circ-contrl/use/wiki/9-Tutorial-8-–-Connecting-to-an-Eyetracker)
-## 10 Tutorial 9 - Connecting to the USE SyncBox
+## [10 Tutorial 9 - Connecting to the USE SyncBox](https://github.com/att-circ-contrl/use/wiki/10-Tutorial-9-%E2%80%93-Connecting-to-the-USE-SyncBox)
 ## 11 Tutorial 10 - AI Interface
 ### 11.1 Description
 ### 11.2 Experiment Creation
