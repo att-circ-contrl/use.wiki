@@ -35,7 +35,7 @@ The following tutorials are designed to allow the participant to learn how to ut
 ###### 3.2.4 Creating the new Control Level
 ###### 3.2.4 Adding instructional slides
 ###### 3.2.4 Adding the Block and Goodbye Levels
-## 5   Tutorial 4 - Data management
+## [5 Tutorial 4 - Data management](https://github.com/att-circ-contrl/use/wiki/5-Tutorial-4-%E2%80%93-Data-Management)
 ### 5.1 Description
 ### 5.2 Experiment Creation
 ###### 5.2.1 Creating the DataControllers
