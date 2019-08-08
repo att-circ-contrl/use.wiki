@@ -3,23 +3,20 @@
 In this tutorial we will create a very simple experimental task. There is no interaction with other experimental hardware, no writing of data files, and not even blocks of trials – this is as simple as a task can get.
 Each trial will consist of four epochs, which will be defined by States in the Control Level. These include:
 * Stimulus presentation – a stimulus appears, followed by a brief waiting period.
-* Response – a response cue appears, and the participant must use the mouse to click on the
-* stimulus before a timer runs out.
-* Feedback – the response cue disappears, and visual feedback is given, indicating that the
-* participant clicked on the stimulus, clicked on something else, or ran out of time.
-* Inter-trial interval – the stimulus and feedback disappear, and a brief waiting period
+* Response – a response cue appears, and the participant must use the mouse to click on the stimulus before a timer runs out.
+* Feedback – the response cue disappears, and visual feedback is given, indicating that the participant clicked on the stimulus, clicked on something else, or ran out of time.
+* Inter-trial interval – the stimulus and feedback disappear, and a brief waiting-period                        
 * ensues before the next trial.
 * Coding this task introduces several important elements of USE, including:
 * creating a Control Level
 * adding States to a Control Level
-* adding Initialization, Update, and Termination
-* methods to States
+* adding Initialization, Update, and Termination methods to States
 * using Timers as Termination method shortcuts
-* adding multiple Termination methods to a single
-* state
-* using the InputBroker to collect mouse clicks and
-* mouse position
+* adding multiple Termination methods to a single state
+* using the InputBroker to collect mouse clicks and mouse position
 As this is the first tutorial, it goes into much more detail about basic tasks in Unity, and gives much more precise instructions, than the later tutorials.
+   
+ ![Figure 1. Sketch of the Control level in Tutorial 1](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%203.47.04%20PM.png)
 ## 2.2 Experiment Creation
 ### 2.2.1 Overview
 This tutorial involves importing the USE_Core scripts to a Unity project, creating a new scene for an experiment, and writing a single script that defines a Control Level with four States, one for each of the trial epochs. It also involves creating several objects in Unity’s scene hierarchy: empty objects used like folders to keep the hierarchy organized, a simple sphere stimulus, and a 2D canvas containing text and image objects which are used as a response cue and feedback signal, respectively. The States are coded to control the visibility and content of these objects, as well as controlling timing and parsing participant input.
@@ -31,30 +28,27 @@ By default, Unity uses older codebases that do not support the full functionalit
 Next, right-click on the Scenes folder and select Create/Scene. Rename the new scene Tutorial.
 We will give this scene a solid background. Click on the Main Camera object in the scene Hierarchy.
 
-[Insert Pic]
-
+![creating a scene ](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.03.41%20PM.png)
 
 In the Inspector to the right of the window, change the Clear Flags option from Skybox to Solid 
 
-[Insert Pic]
-
+![pic3](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.03.55%20PM.png)
 
 Color. You can then set the Background color to an appropriate shade (we used RGB values of {50,121,88}).
 
-[Insert Pic]
+![pic 4](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.04%20PM.png)
 
 
 Then right-click on the _Scripts folder and create a new sub-folder. Rename it Tutorial.
 
-[Insert Pic]
+![pic 5](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.16%20PM.png)
 
 
 Create a new C# script inside the new sub-folder and name it ControlLevel_Trial.
 ### 2.2.4 Setting up the Control Level 
 Open the new script. It should look like this:
 
-[Insert Pic]
-
+![pic 6](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.23%20PM.png)
 
 ControlLevel_Trial is currently a class which inherits from Unity’s MonoBehavior class, but this is not the behavior we want. Change the script by including the USE_States and UnityEngine.UI namespaces, changing ControlLevel_Trial’s inheritance to the ControlLevel class instead of MonoBehavior, and delete the Start and Update methods. The result should look like this:
 
