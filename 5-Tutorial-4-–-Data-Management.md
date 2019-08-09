@@ -12,7 +12,7 @@ DataController is a powerful class that automates a great deal of experimental d
 For the block data file, we want to keep track of a number of things. What block number are we currently in? Which trials were part of this block? What was the proportion of correct answers on these trials, and what was the proportion of rewarded answers (recall that participants are given imperfect feedback, and so may be unrewarded for correct answers, or rewarded for incorrect ones). Finally, how long did the block take?
 To know which trials are part of each block, we will add public variables to the Block Level that track this information. First, we declare firstTrial and lastTrial variables (IMPORTANT: this is in the Block Level file):
 
-![pic 2](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.10.33%20PM.png)
+insert pic 2
 
 The firstTrial will be assigned its value in the runTrials.AddInitializationMethod, when the block begins:
 
