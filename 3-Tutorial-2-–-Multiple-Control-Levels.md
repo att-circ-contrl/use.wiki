@@ -67,7 +67,7 @@ Any custom method defined elsewhere can be added to a termination, update, or in
 
 Finally, we add the Control Level termination specification:      
 
-insert pic
+![pic 1](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.09.52%20PM.png)
 
 And with this, we should be able to save, return to the Editor, and run the task.
 Once again, there is a Tutorial_complete folder inside the Tutorials_complete folder you have already imported to the project. If the task does not work as expected, try comparing your version to this one.
