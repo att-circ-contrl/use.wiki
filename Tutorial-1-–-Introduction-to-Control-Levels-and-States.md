@@ -216,17 +216,21 @@ We finish our State definitions with code that should be fairly simple to read b
 
 ![pic 41](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.21%20PM.png)
 
-The feedback State starts by making the feedback square visible, and changing its color depending on the response. Note that there are four possible responses: participants might have not clicked in the full five seconds of the collectResponse State (response = -1), or they might have clicked on the wrong object, right object, or no object (response = 0, 1, or 2, respectively). (As previously noted, there is no wrong object at present, but there will be in future tutorials.) After 1 second, the feedback State terminates, making the feedback square invisible on its final frame, and passes control to the iti state.                                                   [Insert Pic]
+The feedback State starts by making the feedback square visible, and changing its color depending on the response. Note that there are four possible responses: participants might have not clicked in the full five seconds of the collectResponse State (response = -1), or they might have clicked on the wrong object, right object, or no object (response = 0, 1, or 2, respectively). (As previously noted, there is no wrong object at present, but there will be in future tutorials.) After 1 second, the feedback State terminates, making the feedback square invisible on its final frame, and passes control to the iti state.        
+
+![pic 42](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.27%20PM.png)
+
 The iti state simply makes the sphere invisible, and then waits two seconds before iterating the trial counter and passing control back to the stimOn State for the subsequent trial. We now have a complete definition of all States in the Control Level, and a nearly complete task! 
 ### 2.2.9 Specifying task termination and running the task
 The final line of code we need to complete our task definition is:
 
-![pic 42](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.27%20PM.png)
+![pic 43](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.32%20PM.png)
+
 
 This defines the termination criterion for the task as a whole – in this case, it will finish after 5 trials.
 Now, we return to the Unity Editor. We are almost ready to run the task, the only thing that remains is to click on the ControlLevels object in the scene hierarchy, and click the “Is Main Level” checkbox for the ControlLevel_Trial script component.
 
-![pic 43](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.32%20PM.png)
+insert pic
 
 This defines this Control Level as the primary Level in this task, which defines the control flow of the entire experiment. Each USE project must have one, and only one, main level, and they will not run at all if this is not the case.
 At this point, we can finally click the play button and test our new task!
