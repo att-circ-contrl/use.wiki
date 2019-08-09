@@ -5,7 +5,7 @@ From the participant’s perspective, this task has no differences from that in 
 ### 4.2.1 Overview
 This tutorial adds two more Control Levels to the experiment hierarchy. An introductory Slide Level that defines a series of instruction slides before the task, and a main Level that defines the overall experimental structure, passing control to the block Level (and thereby the trial Level).
 
-![pic 1](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.09.52%20PM.png)
+insert pic 
 
 ### 4.2.2 Creating the new Control Level
 In the Unity Editor, create a new script called ControlLevel_Main, and edit it to become a ControlLevel specification. Add the UnityEngine.UI and USE_States namespaces. Add two public GameObject variables for text display. Finally, give this Control Level three States called Intro, MainTask, and Goodbye:
