@@ -6,7 +6,7 @@ This tutorial, as with later ones, does not include screenshots or detailed desc
 ### 3.2.1 Overview
 We will copy the Tutorial 1 extended trial Control Level, and then create a new Control Level that handles block-specific information. At the end of each block of trials, participants will be given information concerning their performance. There are only two states to this Level: a Trial State, that will pass control to the Trial Control Level, and a Feedback State that will present the feedback screen.
 
-![pic 1](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.37%20PM.png)
+insert pic
 
 ### 3.2.2 Copying the extended trial adding new Control Level
 Copy the contents of the ControlLevel_Trial_extended script (in the Tutorials_Complete folder) and replace the contents of your ControlLevel_Trial script. Make sure to change the name of the class to ControlLevel_Trial at the class definition line:
