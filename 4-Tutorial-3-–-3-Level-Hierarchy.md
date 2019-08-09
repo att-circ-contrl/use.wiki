@@ -29,7 +29,7 @@ Most of this logic is identical to the way we added the Trial Level as a child o
 ### 4.2.4 Adding the Block and Goodbye Levels
 We add the Block Level as a child of the MainTask State, and then add a simple goodbye message to display for two seconds after the blocks are completed:
 
-insert pic
+![pic 2](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.10.33%20PM.png)
 
 Note the use of the null in the goodbye.AddTimer method. This means that there will be no following state, and the experiment will terminate.
 Once again, there is a complete version of the scene and scripts for you to compare your version to, if you encounter any issues.
