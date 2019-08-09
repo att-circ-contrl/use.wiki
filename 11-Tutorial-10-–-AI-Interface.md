@@ -93,6 +93,6 @@ If the time limit is elapsed on the task end, the task will signal that the tria
 
 Now that we have decided which action to take, we can use the act() function of the use_client to take that action on the task. The act() function returns the result of the action, which includes a scalar reward, and Booleans that indicate end of trial, block, and experiment. The act()may return ‘None’, which indicates the trial is aborted in between the time the act() function is called and the task server received the act() signal. We handle this case by discounting the trial and continuing on to the next trial. When the experiment is ended, we break out from the loop. The complete version of the play() function is as follows.
 
-![pic 17](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-08-01%20at%205.03.39%20PM.png)
+![pic 17. 5.3.39](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-08-01%20at%205.03.39%20PM.png)
 
 Before the sample_agent.py file can be executed, we must make sure the task is running on the same PORT as the use_client is listening on. Once the task is running, we can execute the agent file as many times as we want. As noted above, the reset() function of the use_client starts/restarts the task.
