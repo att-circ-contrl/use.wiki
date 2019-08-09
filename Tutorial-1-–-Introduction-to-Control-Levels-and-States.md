@@ -230,7 +230,7 @@ The final line of code we need to complete our task definition is:
 This defines the termination criterion for the task as a whole – in this case, it will finish after 5 trials.
 Now, we return to the Unity Editor. We are almost ready to run the task, the only thing that remains is to click on the ControlLevels object in the scene hierarchy, and click the “Is Main Level” checkbox for the ControlLevel_Trial script component.
 
-insert pic
+![pic 1](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.37%20PM.png)
 
 This defines this Control Level as the primary Level in this task, which defines the control flow of the entire experiment. Each USE project must have one, and only one, main level, and they will not run at all if this is not the case.
 At this point, we can finally click the play button and test our new task!
