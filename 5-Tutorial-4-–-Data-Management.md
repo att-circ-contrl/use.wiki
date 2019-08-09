@@ -5,7 +5,7 @@ Nothing at all changes from the participant’s perspective in this tutorial, an
 ### 5.2.1 Creating the DataControllers
 Create a new empty object in the scene hierarchy, and name it DataControllers. Give it two new script components, named DataController_Block and DataController_Trial. Both of these scripts should be edited to include the USE_Data namespace, and to inherit from the DataController class. Furthermore, just as all Control Levels need to include an overridden DefineControlLevel method, all DataControllers need to include an overridden DefineDataController method:
 
-![pic 1](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.10.28%20PM.png)
+insert pic
 
 DataController is a powerful class that automates a great deal of experimental data handling. It outputs tab-delimited text files where each column represents a particular variable of interest (or output of a function), and each line contains the value of each of the variables at a particular moment in the experiment.
 ### 5.2.2 Defining Block Data
