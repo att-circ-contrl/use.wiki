@@ -200,7 +200,7 @@ Here we are defining the initialization and termination of the stimOn state. Not
 define any update functions, because there is nothing that stimOn needs to do on a frame-by-
 frame basis.
 
-![pic 24](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.20%20PM.png)
+[insert pic]
 
 The AddStateInitializationMethod command adds a set of methods to the initialization of the stimOn State, which make the stimulus appear, set the value of the response variable to -1, add 1 to the trial count, and print a line of text to the console and log file reporting that the trial has started. The AddTimer method makes a special termination condition to the stimOn State, such that it will terminate after 1 second, and then pass control to the collectResponse State.
 There are several important things to consider in this code.
