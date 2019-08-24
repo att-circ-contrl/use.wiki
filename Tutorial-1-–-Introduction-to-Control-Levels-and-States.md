@@ -131,7 +131,9 @@ public int response = -1;
 public override void DefineControlLevel()
 {
 ```
-The trialCount and response variables are declared as NonSerialized, which has two effects. First, changes to them will not be saved, and they will revert to their default values after closing the application. Second, they will not appear as a property of the Control Level object in Unity’s editor, which is desirable, since we do not need point-and-click access to them. Return to the Unity Editor. In the scene Hierarchy, right click in the empty space to create a new empty object, and name it ControlLevels:
+The trialCount and response variables are declared as NonSerialized, which has two effects. First, changes to them will not be saved, and they will revert to their default values after closing the application. Second, they will not appear as a property of the Control Level object in Unity’s editor, which is desirable, since we do not need point-and-click access to them.
+### 2.2.5 Naming the Control Level, defining stimuli and cues in the Unity Editor
+Return to the Unity Editor. In the scene Hierarchy, right click in the empty space to create a new empty object, and name it ControlLevels:
 
 ![pic 12](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.06%20PM.png)
 
@@ -146,39 +148,41 @@ Now we create the three GameObjects needed for this study. This could be done in
 
 Then create a UI Canvas, and rename it FB Canvas (note that this also automatically creates an EventSystem object).
 
-![pic 15](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.17%20PM.png)
+![pic 16](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.29%20PM.png)
 
 Drag the ControlLevel_Trial script from the Project tab onto the ControlLevels object in the scene hierarchy. Now when you click on the ControlLevels object, you can see an instance of the script has been added as a component in the Inspector. The three public GameObject variables we declared above are fields of this component and are currently empty.
 
-![pic 16](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.29%20PM.png)
+![pic 17](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.33%20PM.png)
+
 
 We will now generate the objects to populate them.
 Right click on the Stimuli object in the scene hierarchy, and create a new 3D Object/Sphere. Rename it Stim1.
 
-
-![pic 17](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.33%20PM.png)
+![pic 18](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.39%20PM.png)
 
 Then right-click on the FB Canvas, and create a UI/Text object to be named ResponseCue, and a Raw Image to be named FB.
 
-![pic 18](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.39%20PM.png)
+![pic 19](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.48%20PM.png)
+
 
 Click on the ControlLevels object again, and drag Stim1, ResponseCue, and FB to the Trial Stim, Go Cue, and Fb fields, respectively, of the ControlLevel_Trial component in the Inspector.
 
-![pic 19](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.48%20PM.png)
+![pic 20](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.55%20PM.png)
 
 Click on the ResponseCue object in the scene hierarchy, and in the Inspector edit its Y-position to be -100, its text to read “Go!”, and its alignment to center.
 
-![pic 20](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.55%20PM.png)
+![pic 21](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.00%20PM.png)
 
 Finally, click on the FB object, and edit its Y-position to be 50.
 
-![pic 21](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.00%20PM.png)
+![pic 22](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.06%20PM.png)
 
 We now have our three GameObjects fully defined. The final step is to set them all to inactive, so they are not visible at the start of the experiment. This is done by unchecking the checkbox at the top left of the inspector for each of the three objects.
 
-![pic 22](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.06%20PM.png)
+[Insert pic]
 
 Now, we simply need to write the code to run the rest of the task.
+### 2.2.6 The stimOn State
 Return to Visual Studio and begin defining the states:
 
 ```c#
