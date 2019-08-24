@@ -26,15 +26,13 @@ Now add the USE_Core package you downloaded to the _Scripts folder. This can be 
 By default, Unity uses older codebases that do not support the full functionality of USE. To change this, go to the Edit Menu, then select Project Settings / Player. In the Inspector, scroll down to the Configuration heading. Change the Api Compatability Level to .NET 2.0 and the Scripting Runtime Version to .NET 4.x. This will require restarting the editor.
 ### 2.2.3 Creating a scene and Control Level Script
 Next, right-click on the Scenes folder and select Create/Scene. Rename the new scene Tutorial.
-We will give this scene a solid background. Click on the Main Camera object in the scene Hierarchy.
 
 ![creating a scene ](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.03.41%20PM.png)
 
-In the Inspector to the right of the window, change the Clear Flags option from Skybox to Solid 
+We will give this scene a solid background. Click on the Main Camera object in the scene Hierarchy.
 
 ![pic3](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.03.55%20PM.png)
-
-Color. You can then set the Background color to an appropriate shade (we used RGB values of {50,121,88}).
+In the Inspector to the right of the window, change the Clear Flags option from Skybox to Solid Color. You can then set the Background color to an appropriate shade (we used RGB values of {50,121,88}).
 
 ![pic 4](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.04%20PM.png)
 
@@ -66,6 +64,8 @@ void Update () {
 }
 ```
 
+ControlLevel_Trial is currently a class which inherits from Unity’s MonoBehavior class, but this is not the behavior we want. Change the script by including the USE_States and UnityEngine.UI namespaces, changing ControlLevel_Trial’s inheritance to the ControlLevel class instead of MonoBehavior, and delete the Start and Update methods. The result should look like this:
+
 ```c#
 using System.Collections;
 using System.Collections.Generic;
@@ -77,7 +77,8 @@ public class ControlLevel_Trial : ControlLevel {
 }
 ```
 
-ControlLevel_Trial is currently a class which inherits from Unity’s MonoBehavior class, but this is not the behavior we want. Change the script by including the USE_States and UnityEngine.UI namespaces, changing ControlLevel_Trial’s inheritance to the ControlLevel class instead of MonoBehavior, and delete the Start and Update methods. The result should look like this:
+You will notice that this script already produces an error in the class declaration: “ControlLevel_Trial does not implement inherited abstract member DefineControlLevel.” This is because all Control Levels must include a method called DefineControlLevel, which, as the name implies, is used to define the Control Level’s operation.
+DefineControlLevel is an abstract method, which means it requires the override keyword in its declaration. Declare it, define the four trial states, and add them to the Control Level:
 
 ```c#
 public class ControlLevel_Trial : ControlLevel {
@@ -94,8 +95,8 @@ AddActiveStates(new List<State> { stimOn, collectResponse, feedback, iti });
 }
 ```
 
-You will notice that this script already produces an error in the class declaration: “ControlLevel_Trial does not implement inherited abstract member DefineControlLevel.” This is because all Control Levels must include a method called DefineControlLevel, which, as the name implies, is used to define the Control Level’s operation.
-DefineControlLevel is an abstract method, which means it requires the override keyword in its declaration. Declare it, define the four trial states, and add them to the Control Level:
+Each of the four States is defined with a name string, which will be referenced in debugging and various other types of output. We add them to the Control Level with the AddActiveStates command.
+Adding states to Control Levels can be done in several ways. For now, we will simply note that it is possible to add them one at a time, not in a list. So instead of the final line in the previous example, we could have written:
 
 ```c#
 AddActiveStates(stimOn);
@@ -104,15 +105,15 @@ AddActiveStates(feedback);
 AddActiveStates(iti);
 ```
 
-Each of the four States is defined with a name string, which will be referenced in debugging and various other types of output. We add them to the Control Level with the AddActiveStates command.
-Adding states to Control Levels can be done in several ways. For now, we will simply note that it is possible to add them one at a time, not in a list. So instead of the final line in the previous example, we could have written:
+A Control Level is always in one, and only one, State. By default, the initial State is simply the first one that is added (so in either of the examples above, stimOn). This can be overridden with the SpecifyCurrentState command, e.g. if we wanted the experiment to start in the feedback State for some reason:
 
 ```c#
 SpecifyCurrentState(feedback);
 ```
 
-A Control Level is always in one, and only one, State. By default, the initial State is simply the first one that is added (so in either of the examples above, stimOn). This can be overridden with the SpecifyCurrentState command, e.g. if we wanted the experiment to start in the feedback State for some reason:
 
+However since we want the experiment to start with stimOn, there is no need to do this in the current code.
+Next we declare variables that represent the three elements of the scene that will change (the stimulus, the response cue, and feedback objects), and the two task variables we need to keep track of (what the response was, and what the current trial number is). These are all public variables, as they will later need to be accessed by methods outside this Control Level, and thus they are declared inside the class definition but before the DefineControlLevel method:
 ```c#
 public class ControlLevel_Trial : ControlLevel
 {
@@ -120,19 +121,16 @@ public class ControlLevel_Trial : ControlLevel
 public GameObject trialStim;
 public GameObject goCue;
 public GameObject fb;
+
 //trial variables
 [System.NonSerialized]
 public int trialCount = 1;
 [System.NonSerialized]
 public int response = -1;
+
 public override void DefineControlLevel()
 {
 ```
-However since we want the experiment to start with stimOn, there is no need to do this in the current code.
-Next we declare variables that represent the three elements of the scene that will change (the stimulus, the response cue, and feedback objects), and the two task variables we need to keep track of (what the response was, and what the current trial number is). These are all public variables, as they will later need to be accessed by methods outside this Control Level, and thus they are declared inside the class definition but before the DefineControlLevel method:
-
-![pic 11](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.00%20PM.png)
-
 The trialCount and response variables are declared as NonSerialized, which has two effects. First, changes to them will not be saved, and they will revert to their default values after closing the application. Second, they will not appear as a property of the Control Level object in Unity’s editor, which is desirable, since we do not need point-and-click access to them. Return to the Unity Editor. In the scene Hierarchy, right click in the empty space to create a new empty object, and name it ControlLevels:
 
 ![pic 12](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.06%20PM.png)
