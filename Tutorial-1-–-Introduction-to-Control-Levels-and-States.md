@@ -48,7 +48,7 @@ Create a new C# script inside the new sub-folder and name it ControlLevel_Trial.
 ### 2.2.4 Setting up the Control Level 
 Open the new script. It should look like this:
 
-```
+```c#
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
