@@ -48,6 +48,22 @@ Create a new C# script inside the new sub-folder and name it ControlLevel_Trial.
 ### 2.2.4 Setting up the Control Level 
 Open the new script. It should look like this:
 
+`using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ControlLeveL_Trial : Monobehavior {
+
+void Start () {
+
+}
+
+void Update () {
+
+}
+
+}`
+
 ![pic 6](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.23%20PM.png)
 
 ControlLevel_Trial is currently a class which inherits from Unity’s MonoBehavior class, but this is not the behavior we want. Change the script by including the USE_States and UnityEngine.UI namespaces, changing ControlLevel_Trial’s inheritance to the ControlLevel class instead of MonoBehavior, and delete the Start and Update methods. The result should look like this:
