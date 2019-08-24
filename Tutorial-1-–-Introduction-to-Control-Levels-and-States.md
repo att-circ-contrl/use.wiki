@@ -48,7 +48,8 @@ Create a new C# script inside the new sub-folder and name it ControlLevel_Trial.
 ### 2.2.4 Setting up the Control Level 
 Open the new script. It should look like this:
 
-`using System.Collections;
+```
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -62,7 +63,8 @@ void Update () {
 
 }
 
-}`
+}
+```
 
 ![pic 6](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.23%20PM.png)
 
