@@ -66,26 +66,68 @@ void Update () {
 }
 ```
 
-![pic 6](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.23%20PM.png)
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using USE_States;
+
+public class ControlLevel_Trial : ControlLevel {
+}
+```
 
 ControlLevel_Trial is currently a class which inherits from Unity’s MonoBehavior class, but this is not the behavior we want. Change the script by including the USE_States and UnityEngine.UI namespaces, changing ControlLevel_Trial’s inheritance to the ControlLevel class instead of MonoBehavior, and delete the Start and Update methods. The result should look like this:
 
-![pic 7](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.33%20PM.png)
+```c#
+public class ControlLevel_Trial : ControlLevel {
+public override void DefineControlLevel()
+{
+
+//define States within this Control Level
+State stimOn = new State("StimPres");
+State collectResponse = new State("Response");
+State feedback = new State("Feedback");
+State iti = new State("ITI");
+AddActiveStates(new List<State> { stimOn, collectResponse, feedback, iti });
+}
+}
+```
 
 You will notice that this script already produces an error in the class declaration: “ControlLevel_Trial does not implement inherited abstract member DefineControlLevel.” This is because all Control Levels must include a method called DefineControlLevel, which, as the name implies, is used to define the Control Level’s operation.
 DefineControlLevel is an abstract method, which means it requires the override keyword in its declaration. Declare it, define the four trial states, and add them to the Control Level:
 
-![pic 8](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.42%20PM.png)
+```c#
+AddActiveStates(stimOn);
+AddActiveStates(collectResponse);
+AddActiveStates(feedback);
+AddActiveStates(iti);
+```
 
 Each of the four States is defined with a name string, which will be referenced in debugging and various other types of output. We add them to the Control Level with the AddActiveStates command.
 Adding states to Control Levels can be done in several ways. For now, we will simply note that it is possible to add them one at a time, not in a list. So instead of the final line in the previous example, we could have written:
 
-![pic 9](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.49%20PM.png)
+```c#
+SpecifyCurrentState(feedback);
+```
 
 A Control Level is always in one, and only one, State. By default, the initial State is simply the first one that is added (so in either of the examples above, stimOn). This can be overridden with the SpecifyCurrentState command, e.g. if we wanted the experiment to start in the feedback State for some reason:
 
-![pic 10](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.04.55%20PM.png)
-
+```c#
+public class ControlLevel_Trial : ControlLevel
+{
+//scene elements
+public GameObject trialStim;
+public GameObject goCue;
+public GameObject fb;
+//trial variables
+[System.NonSerialized]
+public int trialCount = 1;
+[System.NonSerialized]
+public int response = -1;
+public override void DefineControlLevel()
+{
+```
 However since we want the experiment to start with stimOn, there is no need to do this in the current code.
 Next we declare variables that represent the three elements of the scene that will change (the stimulus, the response cue, and feedback objects), and the two task variables we need to keep track of (what the response was, and what the current trial number is). These are all public variables, as they will later need to be accessed by methods outside this Control Level, and thus they are declared inside the class definition but before the DefineControlLevel method:
 
@@ -141,7 +183,16 @@ We now have our three GameObjects fully defined. The final step is to set them a
 Now, we simply need to write the code to run the rest of the task.
 Return to Visual Studio and begin defining the states:
 
-![pic 23](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.12%20PM.png)
+```c#
+//Define stimOn State
+stimOn.AddStateInitializationMethod(() =>
+{
+trialStim.SetActive(true);
+response = -1;
+Debug.Log("Starting trial " + trialCount);
+});
+stimOn.AddTimer(1f, collectResponse);
+```
 
 Here we are defining the initialization and termination of the stimOn state. Note that we do not
 define any update functions, because there is nothing that stimOn needs to do on a frame-by-
@@ -155,45 +206,98 @@ First, what is ()=>? The lambda operator (()=>) is
 commonplace in USE, and passes references to functions and variables, rather than the results of functions or the values of variables. This is a subtle distinction, but an incredibly important one.
 Consider the Debug.Log line in that snippet of code. If we isolated it, the AddStateInitializationMethod might look like this:
 
-![pic 25](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.24%20PM.png)
+```c#
+stimOn.AddStateInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
+```
 
 Every time the stimOn State initializes, it will run whatever Initialization methods have been added to it. Which in this case is () => Debug.Log("Starting trial " + trialCount). Debug.Log outputs a line of text to Unity’s console and log files, which consists of the text “Starting trial ” and the integer value of trialCount. So in every Initialization of the stimOn state, it will find the current value of trialCount, and append it to “Starting trial ”. Thus after three trials, the console / log file would read:
 
-![pic 26](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.28%20PM.png)
-
+```c#
+Starting trial 1
+Starting trial 2
+Starting trial 3
+```
 But suppose instead we didn’t use the lambda operator:
 
-![pic 27](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.31%20PM.png)
+```c#
+stimOn.AddStateInitializationMethod(Debug.Log("Starting trial " + trialCount);
+```
 
 In this case, the value of trialCount used will be the value it had at the time of adding the initialization method. It will never be updated, because we have passed the value of trialCount, not a reference to the variable itself. At the time of adding the initialization method, the value of trialCount is 1, and and so after three trials, the console / log file would read:
 
-![pic 28](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.35%20PM.png)
+```c#
+Starting trial 1
+Starting trial 1
+Starting trial 1
+```
 
 This is clearly not the behavior we want! This is why we use lambda operators (()=>) throughout USE, to allow us to pass references to actual functions and variables, instead of the current outputs or values of these functions and variables.
 Also, in the previous two examples, we wrote the AddStateInitializationMethod slightly differently than in the original code. For all the functions that add methods to USE States, we can either add one line at a time, as in:
 
-![pic 29](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.39%20PM.png)
+```c#
+stimOn.AddStateInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
+```
 
 or we can combine multiple lines, as we did in the original code:
 
-![pic 30](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.42%20PM.png)
+```c#
+stimOn.AddStateInitializationMethod(() =>
+{
+trialStim.SetActive(true);
+response = -1;
+Debug.Log("Starting trial " + trialCount);
+});
+```
 
 There are two basic differences here – when adding multiple lines, they are surrounded with {}, and each line terminates with a semicolon. Note that we could also add these multiple lines one at a time, and so the previous code is functionally identical to this:
 
-![pic 31](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.45%20PM.png)
+```c#
+stimOn.AddStateInitializationMethod(() => trialStim.SetActive(true));
+stimOn.AddStateInitializationMethod(() => response = -1);
+stimOn.AddStateInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
+```
 
 It is easier to read and write the combined version, but either is acceptable.
 Finally, the AddTimer method is a special way of adding a termination specification to a State:
 
-![pic 32](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.48%20PM.png)
+```c#
+stimOn.AddTimer(1f, collectResponse);
+```
 
 AddTimer triggers State termination as soon as the duration from the onset time of the first frame in the State to the onset time of the current frame is more than some number of seconds, in this case, 1. Note that decimal values are permitted, but because onset times are only updated once per frame, there is no effective specification of times possible at a granularity of less than one frame duration (16.7 ms on a standard consumer-grade monitor). After termination, AddTimer passes control to the State specified in its second argument, in this case collectResponse State. We will see the generic way of adding termination specifications when we review this state in the following section.
 
 ### 2.2.7 The collectResponse State
 Add the following after the stimOn code:
 
-![pic 33](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.52%20PM.png)
-
+```c#
+collectResponse.AddStateInitializationMethod(() => goCue.SetActive(true));
+collectResponse.AddStateUpdateMethod(() =>
+{
+if (InputBroker.GetMouseButtonDown(0))
+{
+Ray ray = Camera.main.ScreenPointToRay(InputBroker.mousePosition);
+RaycastHit hit;
+if (Physics.Raycast(ray, out hit))
+{
+if (hit.collider.gameObject == trialStim)
+{
+response = 1;
+}
+else
+{
+response = 0;
+}
+}
+else
+{
+response = 2;
+}
+}
+});
+collectResponse.AddTimer(5f, feedback);
+collectResponse.SpecifyStateTermination(() => response > -1, feedback);
+collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
+```
 The first line makes the response cue visible, just as we made the sphere stimulus visible in stimOn. Then we add response collection handling to collectResponse’s StateUpdate, which you should recall is run once every frame. This requires some more explanation.
  First, the InputBroker is a component of USE that allows for many different forms of input to be specified. For example, if artificial agents are running a task, it allows their output to be treated the same as more standard ways of interacting with a computer. Thus if the participant is a human using a mouse, InputBroker.GetMouseButtonDown(0) checks if the left mouse button is down in precisely the same manner as Unity’s native Input.GetMouseButtonDown(0). (In fact, InputBroker actually calls the native function.) However if an artificial agent is running the task, InputBroker.GetMouseButtonDown(0) will parse the agent’s output in a pre-defined way and check if it includes a simulation of a left mouse button press. Other sources of input could be substituted as needed. For the purposes of this tutorial, then, we could substitute Input for InputBroker, but we suggest using InputBroker where possible to allow for easy substitution between different types of participants and response collection equipment. 
 
@@ -204,35 +308,77 @@ The AddTimer here works the same as in the stimOn State. After 5 seconds, contro
 The key concept here is that States can have multiple ways of handling termination. Thus the collectResponse State will end if 5 seconds have elapsed since the onset of its first frame, or if Response > -1 (which is to say the user has clicked the left mouse button), whichever happens first.
 We previously mentioned that the AddTimer method is a special way of specifying a State termination. The standard way of doing this is using the SpecifyStateTermination method, as we do here:
 
-![pic 35](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.07.25%20PM.png)
+```c#
+collectResponse.SpecifyStateTermination(() => response > -1, feedback);
+```
 
 The first argument provides the termination criterion (note it uses a lambda function, otherwise the variable response would always have its initial value of -1, and hence this condition would always be false). The second argument, as with the AddTimer method, specifies the next State.
 Now that we have seen a SpecifyStateTermination in action, we can briefly note how the AddTimer method actually works. Each State object has a public StartTimeAbsolute field, which contains the State’s first frame onset time in seconds since the start of the experiment, obtained using Unity’s Time.time function. The following two lines, then, are exactly equivalent:
 
-![pic 36](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.07.29%20PM.png)
-
+```c#
+collectResponse.AddTimer(5f, feedback);
+collectResponse.SpecifyStateTermination(() => Time.time – collectResponse.StartTimeAbsolute >= 5f,
+feedback);
+```
 Finally, the last line of the State definition specifies what happens after either of the termination criteria have been reached, namely the response cue is made invisible:
 
-![pic 37](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.07.36%20PM.png)
-
+```c#
+collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
+```
 Note that as “AddStateDefaultTerminationMethod” implies, this line adds a default termination method to collectResponse, which will be run after any termination criteria has been reached that does not have a specified termination method. Since neither the timer nor the response collection criterion specify their own termination method, the default method will be run. However we could instead have the code:
 
-![pic 38](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.07.40%20PM.png)
+```c#
+collectResponse.AddTimer(5f, feedback, () => SomeFunction);
+collectResponse.SpecifyStateTermination(() => response > -1, feedback, () => SomeOtherFunction);
+```
 
 In this case, SomeFunction will follow five seconds without a mouse click, and SomeOtherFunction will follow a mouse click.
 If no default termination method is specified, then the first-specified method is assumed to be the default. Thus the last three lines of this State definition:
 
-![pic 39](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.11%20PM.png)
+```c#
+collectResponse.AddTimer(5f, feedback);
+collectResponse.SpecifyStateTermination(() => response > -1, feedback);
+collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
+```
 
 are functionally identical to:
 
-![pic 40](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.16%20PM.png)
-
+```c#
+collectResponse.AddTimer(5f, feedback, () => goCue.SetActive(false));
+collectResponse.SpecifyStateTermination(() => response > -1, feedback);
+```
 In closing this section, we note that a full specification of a State termination involves 4 things: a termination criterion, a termination method, a successor state, and the specification of the initialization method of the successor state. Just as States can have multiple ways of handling termination, they can also have multiple initialization methods. And just as the first-specified termination method is considered the default if no other method is explicitly defined as the default termination method, a State’s first-specified initialization method is considered the default if no other method is explicitly defined as the default initialization method. This is true for all States, in the current task. Further discussion of how to specify complete terminations and initializations will come in a later tutorial.
 ### 2.2.8 The feedback and iti states
 We finish our State definitions with code that should be fairly simple to read by now:
 
-![pic 41](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.21%20PM.png)
+```c#
+//Define feedback State
+feedback.AddStateInitializationMethod(() =>
+{
+fb.SetActive(true);
+Color col = Color.white;
+switch (response)
+{
+case -1:
+col = Color.grey;
+break;
+case 0:
+col = Color.red;
+break;
+case 1:
+col = Color.green;
+break;
+case 2:
+col = Color.black;
+break;
+}
+fb.GetComponent<RawImage>().color = col;
+});
+feedback.AddTimer(1f, iti, () => fb.SetActive(false));
+//Define iti state
+iti.AddStateInitializationMethod(() => trialStim.SetActive(false));
+iti.AddTimer(2f, stimOn);
+```
 
 The feedback State starts by making the feedback square visible, and changing its color depending on the response. Note that there are four possible responses: participants might have not clicked in the full five seconds of the collectResponse State (response = -1), or they might have clicked on the wrong object, right object, or no object (response = 0, 1, or 2, respectively). (As previously noted, there is no wrong object at present, but there will be in future tutorials.) After 1 second, the feedback State terminates, making the feedback square invisible on its final frame, and passes control to the iti state.        
 
@@ -242,8 +388,9 @@ The iti state simply makes the sphere invisible, and then waits two seconds befo
 ### 2.2.9 Specifying task termination and running the task
 The final line of code we need to complete our task definition is:
 
-![pic 43](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.08.32%20PM.png)
-
+```c#
+AddControlLevelTerminationSpecification(() => trialCount > 5);
+```
 
 This defines the termination criterion for the task as a whole – in this case, it will finish after 5 trials.
 Now, we return to the Unity Editor. We are almost ready to run the task, the only thing that remains is to click on the ControlLevels object in the scene hierarchy, and click the “Is Main Level” checkbox for the ControlLevel_Trial script component.
