@@ -71,12 +71,12 @@ blockLevel.numBlocks = numBlocks;
       mainTask.SpecifyTermination(() => blockLevel.Terminated, goodbye);
 
       goodbye.AddInitializationMethod(() =>
-{
+      {
            textObj.SetActive(true);
            panelObj.SetActive(true);
            textObj.GetComponent<Text>().text = "Thank you very much for your time!";
-});
-goodbye.AddTimer(2f, null);
+      });
+      goodbye.AddTimer(2f, null);
 ```
 
 Note the use of the null in the goodbye.AddTimer method. This means that there will be no following state, and the experiment will terminate.
