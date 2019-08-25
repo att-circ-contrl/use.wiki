@@ -40,7 +40,10 @@ Lines in a config file that begin with two forward slashes (“//”, with no qu
 ### 6.2.3 Accessing configuration information in scripts
 Add public SessionDetails and LocateFile objects to the Main Level:
 
-![pic 11](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-08-01%20at%205.02.28%20PM.png)
+```c#
+public SessionDetails sessionDetails;
+public LocateFile locateFile;
+```
 
 These need to be populated in Unity’s inspector, either by dragging their corresponding objects from the scene or clicking the button to the right of the fields and using the selection dialogue.
 
@@ -48,7 +51,36 @@ These need to be populated in Unity’s inspector, either by dragging their corr
 
 We will now add an Initialization method to the first State in the Main Level, accessing the values from the Initialization Screen and the configuration file, and applying these to the appropriate variables:
 
-![pic 13](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-08-01%20at%205.02.35%20PM.png)
+```c#
+intro.AddInitializationMethod(() =>
+{
+    string dataPath = locateFile.GetPath("Data Path");
+    string configPath = locateFile.GetPath("Config File");
+    ConfigReader.ReadConfig("exptConfig", configPath);
+
+    bool storeData = ConfigReader.Get("exptConfig").Bool["storeData"];
+    blockData.storeData = storeData;
+    trialData.storeData = storeData;
+    blockData.folderPath = dataPath;
+    trialData.folderPath = dataPath;
+    string participantID = sessionDetails.GetItemValue("Participant ID");
+    blockData.fileName = participantID + "_BlockData.txt";
+    trialData.fileName = participantID + "_TrialData.txt";
+    blockData.CreateFile();
+    trialData.CreateFile();
+    blockLevel.numBlocks = ConfigReader.Get("exptConfig").Int["numBlocks"];
+    blockLevel.numTrials = ConfigReader.Get("exptConfig").Int["numTrials"];
+    trialLevel.stimOnDur = ConfigReader.Get("exptConfig").Float["stimOnDur"];
+    trialLevel.responseMaxDur = ConfigReader.Get("exptConfig").Float["responseMaxDur"];
+    trialLevel.fbDur = ConfigReader.Get("exptConfig").Float["fbDur"];
+    trialLevel.itiDur = ConfigReader.Get("exptConfig").Float["itiDur"];
+    trialLevel.posRange = ConfigReader.Get("exptConfig").Float["posRange"];
+    trialLevel.minDistance = ConfigReader.Get("exptConfig").Float["minDistance"];
+   trialLevel.rewardProb = ConfigReader.Get("exptConfig").Float["rewardProb"];
+});
+   intro.AddChildLevel(slideLevel);
+   intro.SpecifyTermination(() => slideLevel.Terminated, mainTask);
+```
 
 The path provided by any LocateFile object can be accessed using the GetPath method. Note that the string argument must be exactly the same as the Name field in the LocateFile object. These data path strings can then be used however they are needed, in our case to point to the the configuration file to be read, and to set the Data Controllers’ data paths.
 
@@ -56,11 +88,16 @@ We then use the ReadConfig method to parse the configuration text file. This tak
 
 Now we can remove all the hard-coding from the scripts themselves. So instead of this line in the Trial Level script:
 
-![pic 14](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-08-01%20at%205.02.38%20PM.png)
+```c#
+public float stimOnDur = 1f, responseMaxDur = 5f, fbDur = 0.5f, itiDur = 0.5f, posRange = 3f, minDista
+nce = 1.5f, rewardProb = 0.85f;
+```
 
 we can now have:
 
-![pic 15](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-08-01%20at%205.02.42%20PM.png)
+```c#
+public float stimOnDur, responseMaxDur, fbDur, itiDur, posRange, minDistance, rewardProb;
+```
 
 Similarly, in the Main Level we can remove the public numBlocks, trialsPerBlock and storeData variables completely.
 At this point, the experiment should be ready to run. Note that after entering any values in the Initialization Screen, these will be preserved as default values on subsequent runs.
