@@ -52,15 +52,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class ControlLeveL_Trial : Monobehavior {
+    // Use this for initialization
+    void Start () {
 
-void Start () {
+    }
+    // Update is called once per frame
+    void Update () {
 
-}
-
-void Update () {
-
-}
-
+    }
 }
 ```
 
@@ -82,16 +81,16 @@ DefineControlLevel is an abstract method, which means it requires the override k
 
 ```c#
 public class ControlLevel_Trial : ControlLevel {
-public override void DefineControlLevel()
-{
+    public override void DefineControlLevel()
+    {
 
-//define States within this Control Level
-State stimOn = new State("StimPres");
-State collectResponse = new State("Response");
-State feedback = new State("Feedback");
-State iti = new State("ITI");
-AddActiveStates(new List<State> { stimOn, collectResponse, feedback, iti });
-}
+        //define States within this Control Level
+        State stimOn = new State("StimPres");
+        State collectResponse = new State("Response");
+        State feedback = new State("Feedback");
+        State iti = new State("ITI");
+        AddActiveStates(new List<State> { stimOn, collectResponse, feedback, iti });
+     }
 }
 ```
 
@@ -117,18 +116,18 @@ Next we declare variables that represent the three elements of the scene that wi
 ```c#
 public class ControlLevel_Trial : ControlLevel
 {
-//scene elements
-public GameObject trialStim;
-public GameObject goCue;
-public GameObject fb;
+    //scene elements
+    public GameObject trialStim;
+    public GameObject goCue;
+    public GameObject fb;
 
-//trial variables
-[System.NonSerialized]
-public int trialCount = 1;
-[System.NonSerialized]
-public int response = -1;
+    //trial variables
+    [System.NonSerialized]
+    public int trialCount = 1;
+    [System.NonSerialized]
+    public int response = -1;
 
-public override void DefineControlLevel()
+    public override void DefineControlLevel()
 {
 ```
 The trialCount and response variables are declared as NonSerialized, which has two effects. First, changes to them will not be saved, and they will revert to their default values after closing the application. Second, they will not appear as a property of the Control Level object in Unity’s editor, which is desirable, since we do not need point-and-click access to them.
@@ -179,7 +178,7 @@ Finally, click on the FB object, and edit its Y-position to be 50.
 
 We now have our three GameObjects fully defined. The final step is to set them all to inactive, so they are not visible at the start of the experiment. This is done by unchecking the checkbox at the top left of the inspector for each of the three objects.
 
-[Insert pic]
+![pic 23](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.12%20PM.png)
 
 Now, we simply need to write the code to run the rest of the task.
 ### 2.2.6 The stimOn State
@@ -189,9 +188,9 @@ Return to Visual Studio and begin defining the states:
 //Define stimOn State
 stimOn.AddStateInitializationMethod(() =>
 {
-trialStim.SetActive(true);
-response = -1;
-Debug.Log("Starting trial " + trialCount);
+    trialStim.SetActive(true);
+    response = -1;
+    Debug.Log("Starting trial " + trialCount);
 });
 stimOn.AddTimer(1f, collectResponse);
 ```
@@ -200,7 +199,7 @@ Here we are defining the initialization and termination of the stimOn state. Not
 define any update functions, because there is nothing that stimOn needs to do on a frame-by-
 frame basis.
 
-[insert pic]
+![pic 25](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.24%20PM.png)
 
 The AddStateInitializationMethod command adds a set of methods to the initialization of the stimOn State, which make the stimulus appear, set the value of the response variable to -1, add 1 to the trial count, and print a line of text to the console and log file reporting that the trial has started. The AddTimer method makes a special termination condition to the stimOn State, such that it will terminate after 1 second, and then pass control to the collectResponse State.
 There are several important things to consider in this code.
@@ -245,9 +244,9 @@ or we can combine multiple lines, as we did in the original code:
 ```c#
 stimOn.AddStateInitializationMethod(() =>
 {
-trialStim.SetActive(true);
-response = -1;
-Debug.Log("Starting trial " + trialCount);
+    trialStim.SetActive(true);
+    response = -1;
+    Debug.Log("Starting trial " + trialCount);
 });
 ```
 
@@ -275,26 +274,26 @@ Add the following after the stimOn code:
 collectResponse.AddStateInitializationMethod(() => goCue.SetActive(true));
 collectResponse.AddStateUpdateMethod(() =>
 {
-if (InputBroker.GetMouseButtonDown(0))
+    if (InputBroker.GetMouseButtonDown(0))
 {
-Ray ray = Camera.main.ScreenPointToRay(InputBroker.mousePosition);
-RaycastHit hit;
-if (Physics.Raycast(ray, out hit))
-{
-if (hit.collider.gameObject == trialStim)
-{
-response = 1;
-}
-else
-{
-response = 0;
-}
-}
-else
-{
-response = 2;
-}
-}
+        Ray ray = Camera.main.ScreenPointToRay(InputBroker.mousePosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit))
+        {
+            if (hit.collider.gameObject == trialStim)
+            {
+                response = 1;
+            }
+            else
+            {
+                response = 0;
+            }
+         }
+         else
+         {
+            response = 2;
+         }
+        }
 });
 collectResponse.AddTimer(5f, feedback);
 collectResponse.SpecifyStateTermination(() => response > -1, feedback);
@@ -302,7 +301,7 @@ collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
 ```
 The first line makes the response cue visible, just as we made the sphere stimulus visible in stimOn. Then we add response collection handling to collectResponse’s StateUpdate, which you should recall is run once every frame. This requires some more explanation.
 
-[Insert pic]
+![pic 24](https://github.com/att-circ-contrl/use/blob/master/Figures/Screenshot%20(4).png)
 
  First, the InputBroker is a component of USE that allows for many different forms of input to be specified. For example, if artificial agents are running a task, it allows their output to be treated the same as more standard ways of interacting with a computer. Thus if the participant is a human using a mouse, InputBroker.GetMouseButtonDown(0) checks if the left mouse button is down in precisely the same manner as Unity’s native Input.GetMouseButtonDown(0). (In fact, InputBroker actually calls the native function.) However if an artificial agent is running the task, InputBroker.GetMouseButtonDown(0) will parse the agent’s output in a pre-defined way and check if it includes a simulation of a left mouse button press. Other sources of input could be substituted as needed. For the purposes of this tutorial, then, we could substitute Input for InputBroker, but we suggest using InputBroker where possible to allow for easy substitution between different types of participants and response collection equipment. 
 
@@ -358,26 +357,27 @@ We finish our State definitions with code that should be fairly simple to read b
 //Define feedback State
 feedback.AddStateInitializationMethod(() =>
 {
-fb.SetActive(true);
-Color col = Color.white;
-switch (response)
-{
-case -1:
-col = Color.grey;
-break;
-case 0:
-col = Color.red;
-break;
-case 1:
-col = Color.green;
-break;
-case 2:
-col = Color.black;
-break;
-}
-fb.GetComponent<RawImage>().color = col;
+    fb.SetActive(true);
+    Color col = Color.white;
+    switch (response)
+    {
+        case -1:
+             col = Color.grey;
+             break;
+        case 0:
+             col = Color.red;
+             break;
+        case 1:
+             col = Color.green;
+             break;
+        case 2:
+             col = Color.black;
+             break;
+     }
+     fb.GetComponent<RawImage>().color = col;
 });
 feedback.AddTimer(1f, iti, () => fb.SetActive(false));
+
 //Define iti state
 iti.AddStateInitializationMethod(() => trialStim.SetActive(false));
 iti.AddTimer(2f, stimOn);
