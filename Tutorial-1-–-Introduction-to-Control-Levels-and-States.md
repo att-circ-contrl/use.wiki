@@ -187,7 +187,7 @@ Return to Visual Studio and begin defining the states:
 
 ```c#
 //Define stimOn State
-stimOn.AddStateInitializationMethod(() =>
+stimOn.AddInitializationMethod(() =>
 {
     trialStim.SetActive(true);
     response = -1;
@@ -202,14 +202,14 @@ frame basis.
 
 ![pic 25](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.06.24%20PM.png)
 
-The AddStateInitializationMethod command adds a set of methods to the initialization of the stimOn State, which make the stimulus appear, set the value of the response variable to -1, add 1 to the trial count, and print a line of text to the console and log file reporting that the trial has started. The AddTimer method makes a special termination condition to the stimOn State, such that it will terminate after 1 second, and then pass control to the collectResponse State.
+The AddInitializationMethod command adds a set of methods to the initialization of the stimOn State, which make the stimulus appear, set the value of the response variable to -1, add 1 to the trial count, and print a line of text to the console and log file reporting that the trial has started. The AddTimer method makes a special termination condition to the stimOn State, such that it will terminate after 1 second, and then pass control to the collectResponse State.
 There are several important things to consider in this code.
 First, what is ()=>? The lambda operator (()=>) is
 commonplace in USE, and passes references to functions and variables, rather than the results of functions or the values of variables. This is a subtle distinction, but an incredibly important one.
-Consider the Debug.Log line in that snippet of code. If we isolated it, the AddStateInitializationMethod might look like this:
+Consider the Debug.Log line in that snippet of code. If we isolated it, the AddInitializationMethod might look like this:
 
 ```c#
-stimOn.AddStateInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
+stimOn.AddInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
 ```
 
 Every time the stimOn State initializes, it will run whatever Initialization methods have been added to it. Which in this case is () => Debug.Log("Starting trial " + trialCount). Debug.Log outputs a line of text to Unity’s console and log files, which consists of the text “Starting trial ” and the integer value of trialCount. So in every Initialization of the stimOn state, it will find the current value of trialCount, and append it to “Starting trial ”. Thus after three trials, the console / log file would read:
@@ -222,7 +222,7 @@ Starting trial 3
 But suppose instead we didn’t use the lambda operator:
 
 ```c#
-stimOn.AddStateInitializationMethod(Debug.Log("Starting trial " + trialCount);
+stimOn.AddInitializationMethod(Debug.Log("Starting trial " + trialCount);
 ```
 
 In this case, the value of trialCount used will be the value it had at the time of adding the initialization method. It will never be updated, because we have passed the value of trialCount, not a reference to the variable itself. At the time of adding the initialization method, the value of trialCount is 1, and and so after three trials, the console / log file would read:
@@ -234,16 +234,16 @@ Starting trial 1
 ```
 
 This is clearly not the behavior we want! This is why we use lambda operators (()=>) throughout USE, to allow us to pass references to actual functions and variables, instead of the current outputs or values of these functions and variables.
-Also, in the previous two examples, we wrote the AddStateInitializationMethod slightly differently than in the original code. For all the functions that add methods to USE States, we can either add one line at a time, as in:
+Also, in the previous two examples, we wrote the AddInitializationMethod slightly differently than in the original code. For all the functions that add methods to USE States, we can either add one line at a time, as in:
 
 ```c#
-stimOn.AddStateInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
+stimOn.AddInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
 ```
 
 or we can combine multiple lines, as we did in the original code:
 
 ```c#
-stimOn.AddStateInitializationMethod(() =>
+stimOn.AddInitializationMethod(() =>
 {
     trialStim.SetActive(true);
     response = -1;
@@ -254,9 +254,9 @@ stimOn.AddStateInitializationMethod(() =>
 There are two basic differences here – when adding multiple lines, they are surrounded with {}, and each line terminates with a semicolon. Note that we could also add these multiple lines one at a time, and so the previous code is functionally identical to this:
 
 ```c#
-stimOn.AddStateInitializationMethod(() => trialStim.SetActive(true));
-stimOn.AddStateInitializationMethod(() => response = -1);
-stimOn.AddStateInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
+stimOn.AddInitializationMethod(() => trialStim.SetActive(true));
+stimOn.AddInitializationMethod(() => response = -1);
+stimOn.AddInitializationMethod(() => Debug.Log("Starting trial " + trialCount);
 ```
 
 It is easier to read and write the combined version, but either is acceptable.
@@ -272,8 +272,8 @@ AddTimer triggers State termination as soon as the duration from the onset time 
 Add the following after the stimOn code:
 
 ```c#
-collectResponse.AddStateInitializationMethod(() => goCue.SetActive(true));
-collectResponse.AddStateUpdateMethod(() =>
+collectResponse.AddInitializationMethod(() => goCue.SetActive(true));
+collectResponse.AddUpdateMethod(() =>
 {
     if (InputBroker.GetMouseButtonDown(0))
 {
@@ -297,8 +297,8 @@ collectResponse.AddStateUpdateMethod(() =>
         }
 });
 collectResponse.AddTimer(5f, feedback);
-collectResponse.SpecifyStateTermination(() => response > -1, feedback);
-collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
+collectResponse.SpecifyTermination(() => response > -1, feedback);
+collectResponse.AddDefaultTerminationMethod(() => goCue.SetActive(false));
 ```
 The first line makes the response cue visible, just as we made the sphere stimulus visible in stimOn. Then we add response collection handling to collectResponse’s StateUpdate, which you should recall is run once every frame. This requires some more explanation.
 
@@ -309,30 +309,30 @@ The first line makes the response cue visible, just as we made the sphere stimul
 The rest of the Update function is simple. Camera.ScreenPointToRay turns a point on the screen into a Raycast emitted perpendicularly from the camera into the worldspace, and so by doing this under the current mouse position, it will return any colliders that appear at this position on the screen (if you do not know what a raycast is, see the Unity tutorial at https://unity3d.com/learn/tutorials/topics/physics/raycasting). Then, we check to see if the click was on the trial Stimulus. Note that there are two different ways participants could be wrong on a task of this nature: they could click on the wrong object (the first else statement), or they could click on an area of the screen with no objects in it (the second else statement). Since this task only has one object, these are identical for the time being, but we will be expanding later tutorials to include multiple objects, and so we allow for this possibility ahead of time.
 The AddTimer here works the same as in the stimOn State. After 5 seconds, control will pass to the feedback State. Note, however, that this is not the ideal way for the collectResponse State to terminate –if a click is made in 1 second, it should end without waiting the whole five seconds. This is what the following line enforces.
 The key concept here is that States can have multiple ways of handling termination. Thus the collectResponse State will end if 5 seconds have elapsed since the onset of its first frame, or if Response > -1 (which is to say the user has clicked the left mouse button), whichever happens first.
-We previously mentioned that the AddTimer method is a special way of specifying a State termination. The standard way of doing this is using the SpecifyStateTermination method, as we do here:
+We previously mentioned that the AddTimer method is a special way of specifying a State termination. The standard way of doing this is using the SpecifyTermination method, as we do here:
 
 ```c#
-collectResponse.SpecifyStateTermination(() => response > -1, feedback);
+collectResponse.SpecifyTermination(() => response > -1, feedback);
 ```
 
 The first argument provides the termination criterion (note it uses a lambda function, otherwise the variable response would always have its initial value of -1, and hence this condition would always be false). The second argument, as with the AddTimer method, specifies the next State.
-Now that we have seen a SpecifyStateTermination in action, we can briefly note how the AddTimer method actually works. Each State object has a public StartTimeAbsolute field, which contains the State’s first frame onset time in seconds since the start of the experiment, obtained using Unity’s Time.time function. The following two lines, then, are exactly equivalent:
+Now that we have seen a SpecifyTermination in action, we can briefly note how the AddTimer method actually works. Each State object has a public StartTimeAbsolute field, which contains the State’s first frame onset time in seconds since the start of the experiment, obtained using Unity’s Time.time function. The following two lines, then, are exactly equivalent:
 
 ```c#
 collectResponse.AddTimer(5f, feedback);
-collectResponse.SpecifyStateTermination(() => Time.time – collectResponse.StartTimeAbsolute >= 5f,
+collectResponse.SpecifyTermination(() => Time.time – collectResponse.StartTimeAbsolute >= 5f,
 feedback);
 ```
 Finally, the last line of the State definition specifies what happens after either of the termination criteria have been reached, namely the response cue is made invisible:
 
 ```c#
-collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
+collectResponse.AddDefaultTerminationMethod(() => goCue.SetActive(false));
 ```
-Note that as “AddStateDefaultTerminationMethod” implies, this line adds a default termination method to collectResponse, which will be run after any termination criteria has been reached that does not have a specified termination method. Since neither the timer nor the response collection criterion specify their own termination method, the default method will be run. However we could instead have the code:
+Note that as “AddDefaultTerminationMethod” implies, this line adds a default termination method to collectResponse, which will be run after any termination criteria has been reached that does not have a specified termination method. Since neither the timer nor the response collection criterion specify their own termination method, the default method will be run. However we could instead have the code:
 
 ```c#
 collectResponse.AddTimer(5f, feedback, () => SomeFunction);
-collectResponse.SpecifyStateTermination(() => response > -1, feedback, () => SomeOtherFunction);
+collectResponse.SpecifyTermination(() => response > -1, feedback, () => SomeOtherFunction);
 ```
 
 In this case, SomeFunction will follow five seconds without a mouse click, and SomeOtherFunction will follow a mouse click.
@@ -340,15 +340,15 @@ If no default termination method is specified, then the first-specified method i
 
 ```c#
 collectResponse.AddTimer(5f, feedback);
-collectResponse.SpecifyStateTermination(() => response > -1, feedback);
-collectResponse.AddStateDefaultTerminationMethod(() => goCue.SetActive(false));
+collectResponse.SpecifyTermination(() => response > -1, feedback);
+collectResponse.AddDefaultTerminationMethod(() => goCue.SetActive(false));
 ```
 
 are functionally identical to:
 
 ```c#
 collectResponse.AddTimer(5f, feedback, () => goCue.SetActive(false));
-collectResponse.SpecifyStateTermination(() => response > -1, feedback);
+collectResponse.SpecifyTermination(() => response > -1, feedback);
 ```
 In closing this section, we note that a full specification of a State termination involves 4 things: a termination criterion, a termination method, a successor state, and the specification of the initialization method of the successor state. Just as States can have multiple ways of handling termination, they can also have multiple initialization methods. And just as the first-specified termination method is considered the default if no other method is explicitly defined as the default termination method, a State’s first-specified initialization method is considered the default if no other method is explicitly defined as the default initialization method. This is true for all States, in the current task. Further discussion of how to specify complete terminations and initializations will come in a later tutorial.
 ### 2.2.8 The feedback and iti states
@@ -356,7 +356,7 @@ We finish our State definitions with code that should be fairly simple to read b
 
 ```c#
 //Define feedback State
-feedback.AddStateInitializationMethod(() =>
+feedback.AddInitializationMethod(() =>
 {
     fb.SetActive(true);
     Color col = Color.white;
@@ -380,7 +380,7 @@ feedback.AddStateInitializationMethod(() =>
 feedback.AddTimer(1f, iti, () => fb.SetActive(false));
 
 //Define iti state
-iti.AddStateInitializationMethod(() => trialStim.SetActive(false));
+iti.AddInitializationMethod(() => trialStim.SetActive(false));
 iti.AddTimer(2f, stimOn);
 ```
 
@@ -393,7 +393,7 @@ The iti state simply makes the sphere invisible, and then waits two seconds befo
 The final line of code we need to complete our task definition is:
 
 ```c#
-AddControlLevelTerminationSpecification(() => trialCount > 5);
+AddTerminationSpecification(() => trialCount > 5);
 ```
 
 This defines the termination criterion for the task as a whole – in this case, it will finish after 5 trials.
