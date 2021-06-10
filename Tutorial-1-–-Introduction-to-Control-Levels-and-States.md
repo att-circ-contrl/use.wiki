@@ -23,6 +23,7 @@ This tutorial involves importing the USE_Core scripts to a Unity project, creati
 ### 2.2.2 Creating the tutorial project, importing USE scripts, changing settings
 Begin by opening Unity and creating a new Project. Name it USE_Tutorials. Place it wherever you find convenient, and keep the Template as 3D. Open it. In the Project Tab, right click on the Assets folder to create a new sub-folder called _Scripts (the “_” ensures that it will be at the top of the list of contents of Assets, which is useful).
 Now add the USE_Core package you downloaded to the _Scripts folder. This can be done either by right-clicking on _Scripts and selecting Import Package / Custom Package and navigating to the appropriate folder on your hard drive, or dragging and dropping the package from the file system, or just double-clicking on the file. You will be presented with a dialogue screen showing the package contents. Make sure they are all selected, and click Import.
+Then add the USE_Tutorials_examples package in the same manner.
 By default, Unity uses older codebases that do not support the full functionality of USE. To change this, go to the Edit Menu, then select Project Settings / Player. In the Inspector, scroll down to the Configuration heading. Change the Api Compatability Level to .NET 2.0 and the Scripting Runtime Version to .NET 4.x. This will require restarting the editor.
 ### 2.2.3 Creating a scene and Control Level Script
 Next, right-click on the Scenes folder and select Create/Scene. Rename the new scene Tutorial.
