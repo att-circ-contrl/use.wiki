@@ -40,13 +40,13 @@ public class ControlLevel_Block : ControlLevel
      public override void DefineControlLevel()
      {
         //initalize this Control Level
-        InitializeControlLevel("CtrlLvl_Block");
+        InitializeControlLevel();
 
         //define States within this Control Level
         State runTrials = new State("RunTrials");
         State blockFb = new State("BlockFB");
 
-        AddActiveStates(new List<State> { trial, blockFb });
+        AddActiveStates(new List<State> { runTrials, blockFb });
      }
 }
 ```
