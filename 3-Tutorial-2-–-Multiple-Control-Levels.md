@@ -39,7 +39,7 @@ public class ControlLevel_Block : ControlLevel
 
      public override void DefineControlLevel()
      {
-        //initalize this Control Level
+        //initialize this Control Level
         InitializeControlLevel();
 
         //define States within this Control Level
