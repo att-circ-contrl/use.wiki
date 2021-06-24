@@ -135,6 +135,7 @@ blockFb.AddInitializationMethod(() =>
 There are three things we want to do at the end of this feedback State: make both the feedback canvas elements invisible, and iterate the block counter. To do this, we create a new method, outside the DefineControlLevel method.
 
 ```c#
+private void EndBlock()
 {
    fbText.SetActive(false);
    fbPanel.SetActive(false);
