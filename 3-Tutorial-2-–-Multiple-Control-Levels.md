@@ -65,7 +65,7 @@ Thus, in this case, whatever State the ControlLevel_Trial is in will run its upd
 The runTrials State will initialize by setting the number of trials in a block, resetting the trial count and number correct, then determining which stimulus rewarded will be rewarded. It will terminate as soon as the Trial Control Level terminates, which is to say after all trials in the block have been run: 
 
 ```c#
-runTrials.AddStateInitializationMethod(() =>
+runTrials.AddInitializationMethod(() =>
 {
    trialLevel.trialCount = numTrials;
    trialLevel.trialCount = 1;
@@ -104,7 +104,7 @@ Now we need to populate the fields of the ControlLevel_Block object. Click on th
 Return to the script, and define the feedback State initialization, which makes the feedback canvas elements visible and prepares a custom message, which differs depending on overall accuracy (which it obtains from the trial Level) and whether this is the final block of the study. Nothing in this is new, from a USE perspective.
 
 ```c#
-blockFb.AddStateInitializationMethod(() =>
+blockFb.AddInitializationMethod(() =>
 {
     fbText.SetActive(true);
     fbPanel.SetActive(true);
