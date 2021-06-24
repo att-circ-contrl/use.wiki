@@ -50,11 +50,11 @@ public class ControlLevel_Block : ControlLevel
      }
 }
 ```
-Now, we want to make the ControlLevel_Trial object the child of the runTrials State. First, we need to access the object, using the GetComponent method. Since both the Block Level and the Trial Level are components of the same ControlLevels object in the hierarchy, they both share the same Transform, so we can refer to the TrialLevel using transform.GetComponent. Then, we use the AddLevel method to add this Level as a Child of the runTrials State:
+Now, we want to make the ControlLevel_Trial object the child of the runTrials State. First, we need to access the object, using the GetComponent method. Since both the Block Level and the Trial Level are components of the same ControlLevels object in the hierarchy, they both share the same Transform, so we can refer to the TrialLevel using transform.GetComponent. Then, we use the AddChildLevel method to add this Level as a Child of the runTrials State:
 
 ```c#
 ControlLevel_Trial trialLevel = transform.GetComponent<ControlLevel_Trial>();
-runTrials.AddLevel(trialLevel);
+runTrials.AddChildLevel(trialLevel);
 ```
 AddLevel is a deceptively simple function, with far-reaching effects. When a child Control Level is added to a parent State using AddLevel, the components of the child’s update cycle are run after those of the parent. Specifically, after each of the parent State’s FixedUpdates, the FixedUpdate of the current State of the child Control Level will run, and the same is true of Update and LateUpdate methods. (It is possible to specify methods in a State to be run after its child, but this is not relevant in these tutorials.)
 Thus, in this case, whatever State the ControlLevel_Trial is in will run its update methods on each frame, for as long as the ControlLevel_Block is in the runTrials State.      
@@ -67,7 +67,7 @@ The runTrials State will initialize by setting the number of trials in a block, 
 ```c#
 runTrials.AddInitializationMethod(() =>
 {
-   trialLevel.trialCount = numTrials;
+   trialLevel.numTrials = numTrials;
    trialLevel.trialCount = 1;
    trialLevel.numCorrect = 0;
 
@@ -81,7 +81,7 @@ runTrials.AddInitializationMethod(() =>
       stim2.tag = "Target";
    }
 });
-runTrials.SpecifyStateTermination(()=> trialLevel.Terminated == true, blockFb);
+runTrials.SpecifyTermination(()=> trialLevel.Terminated == true, blockFb);
 ```
 
 ### 3.2.4 Adding between-block feedback
@@ -145,7 +145,7 @@ There are three things we want to do at the end of this feedback State: make bot
 Then we call this new method as part of the termination specification. Remember this should be back inside the DefineControlLevel method:
 
 ```c#
-blockFb.SpecifyStateTermination(() => InputBroker.GetKeyDown(KeyCode.Space), runTrials, ()=> EndBlock(
+blockFb.SpecifyTermination(() => InputBroker.GetKeyDown(KeyCode.Space), runTrials, ()=> EndBlock(
 ));
 ```
 
