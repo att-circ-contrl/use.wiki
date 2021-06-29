@@ -137,7 +137,8 @@ Return to the Unity Editor. In the scene Hierarchy, right click in the empty spa
 
 ![pic 12](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.06%20PM.png)
 
-Drag the ControlLevel_Trial script onto the ControlLevels object. After clicking on ControlLevels, you can look in the Inspector and see that the script is now a component of the ControlLevels object. It has a field specifying its name, which is currently empty. Give it the name “TrialLevel”:
+
+Drag the ControlLevel_Trial script from the Project tab onto the ControlLevels object in the scene hierarchy. After clicking on ControlLevels, you can look in the Inspector and see that the script is now a component of the ControlLevels object. It has a field specifying its name, which is currently empty. Give it the name “TrialLevel”:
 
 ![pic 13](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.13%20PM.png)
 
@@ -150,7 +151,7 @@ Then create a UI Canvas, and rename it FB Canvas (note that this also automatica
 
 ![pic 16](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.29%20PM.png)
 
-Drag the ControlLevel_Trial script from the Project tab onto the ControlLevels object in the scene hierarchy. Now when you click on the ControlLevels object, you can see an instance of the script has been added as a component in the Inspector. The three public GameObject variables we declared above are fields of this component and are currently empty.
+Now when you click on the ControlLevels object, you can see three public GameObject variables we declared above are fields of the ControlLevel_Trial component and are currently empty.
 
 ![pic 17](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.05.33%20PM.png)
 
