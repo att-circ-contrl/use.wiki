@@ -56,7 +56,7 @@ Now, we want to make the ControlLevel_Trial object the child of the runTrials St
 ControlLevel_Trial trialLevel = transform.GetComponent<ControlLevel_Trial>();
 runTrials.AddChildLevel(trialLevel);
 ```
-AddLevel is a deceptively simple function, with far-reaching effects. When a child Control Level is added to a parent State using AddLevel, the components of the child’s update cycle are run after those of the parent. Specifically, after each of the parent State’s FixedUpdates, the FixedUpdate of the current State of the child Control Level will run, and the same is true of Update and LateUpdate methods. (It is possible to specify methods in a State to be run after its child, but this is not relevant in these tutorials.)
+AddChildLevel is a deceptively simple function, with far-reaching effects. When a child Control Level is added to a parent State using AddChildLevel, the components of the child’s update cycle are run after those of the parent. Specifically, after each of the parent State’s FixedUpdates, the FixedUpdate of the current State of the child Control Level will run, and the same is true of Update and LateUpdate methods. (It is possible to specify methods in a State to be run after its child, but this is not relevant in these tutorials.)
 Thus, in this case, whatever State the ControlLevel_Trial is in will run its update methods on each frame, for as long as the ControlLevel_Block is in the runTrials State.      
     
 ![pic 6](https://github.com/att-circ-contrl/use/blob/master/Figures/Screen%20Shot%202019-07-31%20at%204.09.13%20PM.png)
